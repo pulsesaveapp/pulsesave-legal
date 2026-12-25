@@ -1,309 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PulseSave Privacy Policy</title>
-  <style>
-    :root {
-      --bg: #071120;
-      --panel: rgba(255,255,255,0.06);
-      --panel-2: rgba(255,255,255,0.04);
-      --border: rgba(255,255,255,0.10);
-      --text: #f8fafc;
-      --muted: rgba(226,232,240,0.78);
-      --soft: rgba(226,232,240,0.58);
-      --blue: #3b82f6;
-      --green: #34d399;
-      --shadow: 0 18px 50px rgba(0,0,0,0.35);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background:
-        radial-gradient(circle at top left, rgba(59,130,246,0.18), transparent 30%),
-        radial-gradient(circle at top right, rgba(52,211,153,0.14), transparent 28%),
-        linear-gradient(180deg, #0d1530 0%, #091224 45%, #050913 100%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif;
-      line-height: 1.7;
-    }
-
-    a {
-      color: #93c5fd;
-      text-decoration: none;
-    }
-
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--blue), var(--green));
-      display: grid;
-      place-items: center;
-      color: white;
-      font-weight: 900;
-      font-size: 20px;
-      box-shadow: 0 10px 24px rgba(59,130,246,0.28);
-    }
-
-    .brand-title {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.2px;
-    }
-
-    .brand-subtitle {
-      color: var(--soft);
-      font-size: 13px;
-      margin-top: 2px;
-    }
-
-    .nav {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .nav a {
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .hero {
-      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 30px 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(52,211,153,0.12);
-      border: 1px solid rgba(52,211,153,0.22);
-      color: #bbf7d0;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(34px, 5vw, 48px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-    }
-
-    .lead {
-      color: var(--muted);
-      font-size: 17px;
-      max-width: 760px;
-      margin: 0;
-    }
-
-    .meta {
-      color: var(--soft);
-      font-size: 14px;
-      margin-top: 14px;
-    }
-
-    .summary {
-      margin-top: 18px;
-      padding: 16px 18px;
-      border-radius: 20px;
-      background: rgba(59,130,246,0.10);
-      border: 1px solid rgba(59,130,246,0.18);
-      color: var(--muted);
-    }
-
-    .summary strong {
-      color: var(--text);
-    }
-
-    .section {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 22px;
-      box-shadow: var(--shadow);
-      margin-top: 16px;
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: 24px;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-
-    p {
-      margin: 10px 0 0;
-      color: var(--muted);
-    }
-
-    ul {
-      margin: 12px 0 0 0;
-      padding-left: 20px;
-      color: var(--muted);
-    }
-
-    li + li {
-      margin-top: 8px;
-    }
-
-    .footer {
-      margin-top: 22px;
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--soft);
-      font-size: 14px;
-      text-align: center;
-    }
-
-    @media (max-width: 640px) {
-      .wrap { padding: 20px 14px 48px; }
-      .hero, .section { border-radius: 22px; }
-      .topbar { align-items: flex-start; }
-    }
-  </style>
+<title>Privacy Policy | PulseSave</title>
+<meta name="description" content="How PulseSave handles your information.">
+<link rel="stylesheet" href="./assets/site.css">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://pulsesaveapp.github.io/pulsesave-legal/privacy.html">
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div class="brand">
-        <div class="logo">$</div>
-        <div>
-          <div class="brand-title">PulseSave</div>
-          <div class="brand-subtitle">Legal & Privacy</div>
-        </div>
-      </div>
+<a class="skip" href="#content">Skip to content</a>
 
-      <div class="nav">
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./terms.html">Terms of Service</a>
-      </div>
-    </div>
+<header class="site"><div class="bar">
+<a class="brand" href="./support.html"><span class="mark" aria-hidden="true">P</span>PulseSave</a>
+<nav class="primary" aria-label="Main"><ul><li><a href="./privacy.html" aria-current="page">Privacy</a></li><li><a href="./terms.html">Terms</a></li><li><a href="./delete-account.html">Delete account</a></li><li><a href="./support.html">Support</a></li></ul></nav>
+</div></header>
+<main id="content">
+<h1>Privacy Policy</h1>
+<p class="lede">How PulseSave handles your information.</p>
+<p class="meta"><span><strong>Version</strong> 2026-12-007</span><span><strong>Effective</strong> December 25, 2026</span><span><strong>Applies to</strong> the PulseSave app for iOS and Android</span></p>
 
-    <section class="hero">
-      <div class="eyebrow">Privacy Policy</div>
-      <h1>Your privacy matters.</h1>
-      <p class="lead">
-        PulseSave is built to help users manage their finances with clarity and confidence. This policy explains what information we collect, how we use it, and how we protect it.
-      </p>
-      <div class="meta"><strong>Effective Date:</strong> March 2026</div>
+<div class="card note">
+<p><strong>In short.</strong> PulseSave stores what you enter so the app can work for you across sign-ins. We don't sell your data, show ads, or use third-party analytics or advertising trackers. AI insights and location tracking are off until you turn them on. You can delete your account in the app at any time.</p>
+</div>
+<nav class="card toc" aria-label="On this page"><ol>
+<li><a href="#who">Who we are</a></li><li><a href="#collect">What we collect</a></li><li><a href="#use">How we use it</a></li>
+<li><a href="#ai">AI insights</a></li><li><a href="#location">Location and mileage</a></li><li><a href="#sharing">Shared lists</a></li><li><a href="#providers">Service providers</a></li>
+<li><a href="#storage">Where data is stored</a></li><li><a href="#retention">How long we keep it</a></li><li><a href="#security">Security</a></li>
+<li><a href="#choices">Your choices and rights</a></li><li><a href="#children">Children</a></li><li><a href="#changes">Changes</a></li><li><a href="#contact">Contact</a></li>
+</ol></nav>
 
-      <div class="summary">
-        <strong>Quick summary:</strong> We collect the information you provide, use it to operate and improve PulseSave, do not sell your data, and use secure services such as Firebase to store app information.
-      </div>
-    </section>
+<h2 id="who">1. Who we are</h2>
+<p>PulseSave ("we", "us") is a personal budgeting app. We are responsible for the personal information described in this policy. Contact: <a href="mailto:pulsesavesupport@gmail.com">pulsesavesupport@gmail.com</a>.</p>
 
-    <section class="section">
-      <h2>1. Information We Collect</h2>
-      <p>We may collect the following information when you use PulseSave:</p>
-      <ul>
-        <li>Email address used for account login and authentication</li>
-        <li>Financial information you manually enter, such as income, expenses, budgets, savings, and goals</li>
-        <li>Basic usage information that helps us improve app performance and reliability</li>
-      </ul>
-    </section>
+<h2 id="collect">2. What we collect</h2>
+<p>Most of what PulseSave holds is what you type into it. It is stored in your account so it is there when you sign in again.</p>
+<div class="table-wrap" role="region" aria-label="Information we collect" tabindex="0"><table>
+<caption>Information and where it comes from</caption>
+<thead><tr><th scope="col">Category</th><th scope="col">What it includes</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><td>Account and profile</td><td>Email address, sign-in method (email and password, Sign in with Apple, or Google), an account identifier, the username and first name you give at sign-up and onboarding, your onboarding progress and preferences (such as bill reminders), when your account was created and when you completed, skipped or changed onboarding, and when you acknowledged our Terms and this policy (with their versions). With Apple or Google we receive the email and name they share. We never see your Apple or Google password.</td><td>You, Apple or Google</td></tr>
+<tr><td>Budgeting data</td><td>Income and its schedule, bills, any expenses or savings goals saved with earlier versions of the app, saved debt plans (creditor names, balances, interest rates, minimum and extra payments, strategy) and the notes you add.</td><td>You</td></tr>
+<tr><td>Medications</td><td>Medication names, dosage, instructions, schedules (including earlier versions of a schedule), refill dates, and when you mark a dose taken or skipped. This is health information; we use it only to show your medications, reminders and history to you. When you delete a medication, the app keeps its plan revisions (name, dosage, instructions, schedule and refill dates), marked as deleted, so your history stays accurate; they are erased when you delete your account.</td><td>You</td></tr>
+<tr><td>Personal reminders</td><td>Reminder titles, categories (which can include medical appointments), notes, dates, repeats, completions, snoozes and notification preferences.</td><td>You</td></tr>
+<tr><td>Mileage trips</td><td>For trips you start: distance, date, purpose and work platform you choose, the calculated deduction, and the cities the trip passes through. See <a href="#location">section 5</a>.</td><td>Your device, with your permission</td></tr>
+<tr><td>AI coach</td><td>Your AI consent decision and its version; your coach conversations (messages, titles and times); a coach profile kept in your account (the number of sessions, your recent question types and frequent categories); and usage and rate-limit records, including one-way hashes of recent request identifiers to stop duplicates.</td><td>You and the app</td></tr>
+<tr><td>Grocery lists (not available in the current version)</td><td>Lists and items (with notes and whether and when an item was bought), the names, membership and invitations of the people a list is shared with (up to 10 members), and which member added, changed or bought each item, where grocery features are available. Your device also keeps a cache of your lists and of products you recently picked, with how often and when.</td><td>You and the people you share with</td></tr>
+<tr><td>Subscription</td><td>Whether your subscription is active, its product and expiry. Payment is handled by Apple or Google; we never receive your card details.</td><td>Apple App Store, Google Play, RevenueCat</td></tr>
+<tr><td>App integrity</td><td>A signal from Apple App Attest or Google Play Integrity that a request comes from a genuine copy of the app.</td><td>Your device</td></tr>
+</tbody></table></div>
+<p>We don't use third-party analytics, advertising or crash-reporting software, we don't access your contacts, photos or microphone, and we don't track you across other companies' apps or websites. The coach profile above stays in your account and is not shared or used for advertising.</p>
+<p>Reminders are scheduled on your device, and we don't send you push notifications. Medication alerts use generic wording. If you turn on showing bill names and amounts, or a personal reminder's title, in notifications, that text may be visible on your lock screen; you can also hide notification previews in your device settings.</p>
 
-    <section class="section">
-      <h2>2. How We Use Your Information</h2>
-      <ul>
-        <li>Provide budgeting tools, calculations, and financial insights</li>
-        <li>Personalize your experience inside PulseSave</li>
-        <li>Improve app features, stability, and overall user experience</li>
-        <li>Help maintain app security and account integrity</li>
-      </ul>
-    </section>
+<h2 id="use">3. How we use it</h2>
+<ul>
+<li>To run your account and show your budgets, reminders, trips, conversations and lists across sign-ins.</li>
+<li>To answer AI coach questions, only if you turn AI insights on.</li>
+<li>To check your subscription and unlock paid features.</li>
+<li>To keep the service secure: to verify sign-ins and genuine app requests, limit usage, prevent abuse, and investigate problems you report.</li>
+<li>To respond when you contact us, and to meet legal obligations.</li>
+</ul>
+<p>We don't sell or rent personal information, and we don't share it for advertising.</p>
 
-    <section class="section">
-      <h2>3. AI-Generated Insights</h2>
-      <p>
-        PulseSave may use AI to generate budgeting suggestions and financial insights. These outputs are provided for informational purposes only and do not constitute financial, investment, tax, or legal advice.
-      </p>
-    </section>
+<h2 id="ai">4. AI insights</h2>
+<p>AI insights are off until you agree to a disclosure in the app. When on, the coach still answers many questions on your device. When a question needs AI, PulseSave sends the following to OpenAI to generate the answer:</p>
+<ul>
+<li>The question you just typed, shortened to 800 characters. The app tries to remove long numbers and email addresses first, but this can miss some formats, and the rest is sent essentially as you wrote it (spacing is tidied), including any names, places or health details, so don't include information you don't want to share. Two kinds of question are rewritten first: a short affordability follow-up such as "what about a $40 dinner?" is sent as a full question ("Can I afford a $40 dinner based on my current finances?"), and a payoff plan requested from the Debts tab is sent as the strategy you chose and the number of debts you have, without their names, balances, rates or payments.</li>
+<li>This month's expected income total and bills total.</li>
+</ul>
+<p>Other short follow-ups may be sent together with your previous question, so the answer has context. Apart from that, the app does not attach your earlier messages, your individual bills, debts, balances, income schedules or records, notes, medication records, location, trips or city names, or your email address, name and account identifiers. We ask OpenAI not to store the request.</p>
+<p>Your conversations are saved in your account so you can return to them: the first eight messages of each conversation (later messages in it are shown but not saved). The app hides a saved conversation 15 days after it was last saved, and you can delete one at any time. You can turn AI insights off at any time in Settings. If what we send, or to whom, changes, we ask for your agreement again. AI answers are general information, not financial, tax, medical or legal advice.</p>
 
-    <section class="section">
-      <h2>4. Data Storage & Security</h2>
-      <p>
-        Data submitted through PulseSave may be stored using trusted cloud infrastructure such as Firebase. We apply reasonable administrative, technical, and organizational safeguards to help protect your information.
-      </p>
-    </section>
+<h2 id="location">5. Location and mileage</h2>
+<p>Mileage tracking uses your location only while a trip you started is active. You choose whether it may continue in the background (so you can drive without the app open) or only while the app is open; your device shows when location is in use. During the trip the app stores your latest position on your device to measure distance, and from time to time converts it to a city name using your device's built-in geocoding service (Apple on iOS; on Android, the geocoder provided with your device, usually Google's). When the trip ends, its distance, date, purpose, platform, deduction and the list of cities it passed through are saved to your account as a mileage entry (if saving fails, the stopped trip stays on your device so you can try again). The device copy of your position is cleared when the trip ends. The app never attaches your trips, routes or cities to AI coach requests (a place you type into a question yourself can be included in what is sent: see <a href="#ai">section 4</a>). You can deny or withdraw location permission at any time; everything else keeps working, and you can add trips by hand without using location. If you create a mileage report and send it, it is shared through the app you choose (such as your email app); we don't receive a copy.</p>
 
-    <section class="section">
-      <h2>5. Data Sharing</h2>
-      <p>
-        We do not sell, rent, or trade your personal information. Information may be processed by service providers that support app functionality, hosting, authentication, analytics, or subscription infrastructure, only as needed to operate the service.
-      </p>
-    </section>
+<h2 id="sharing">6. Shared lists</h2>
+<p>Grocery lists aren't available in the current version of the app. Where they are offered: when you share a grocery list, its members can see and change its items and notes, see the other members' names, and see who added, changed or bought each item and when. When you invite someone, the list is set to stay with its members if you close your account; you can turn that off for each list.</p>
 
-    <section class="section">
-      <h2>6. Subscriptions & Payments</h2>
-      <p>
-        PulseSave offers a 14-day free trial. After the trial, a subscription fee of $2.99 per month may be charged through Apple. Payment processing is handled by Apple, and PulseSave does not store your full payment details.
-      </p>
-    </section>
+<h2 id="providers">7. Service providers</h2>
+<p>We use these providers to run PulseSave. They process data on our behalf and only to provide their service:</p>
+<ul>
+<li><strong>Google Firebase</strong> (Google Cloud): sign-in, database, server functions, app integrity checks.</li>
+<li><strong>OpenAI</strong>: AI coach answers, only with your consent (<a href="#ai">section 4</a>).</li>
+<li><strong>RevenueCat</strong>: subscription status. It receives your PulseSave account identifier, linked to your Apple or Google purchases. RevenueCat, Apple and Google keep their own purchase records under their own policies.</li>
+<li><strong>Apple</strong> and <strong>Google Play</strong>: purchases, and Sign in with Apple or Google if you use them.</li>
+<li><strong>Amazon Web Services</strong>: product search for grocery features (grocery lists aren't available in the current version of the app). It receives the item names you search for and any category you pick, with your sign-in token and an app integrity token so only signed-in users of the genuine app can search.</li>
+<li><strong>Open Food Facts</strong> and <strong>Wikimedia</strong>: product images for grocery items are loaded from their servers, which see your device's network address.</li>
+<li>Your device's geocoding service (Apple on iOS; usually Google on Android), for trip city names.</li>
+</ul>
+<p>We may disclose information if required by law, to protect the rights and safety of users or others, or as part of a merger or sale of the service, in which case this policy continues to apply.</p>
 
-    <section class="section">
-      <h2>7. Your Rights</h2>
-      <p>
-        You may request deletion of your account and related data. You may also stop using the app at any time.
-      </p>
-    </section>
+<h2 id="storage">8. Where data is stored</h2>
+<p>Our server functions run on Google Cloud in the United States. Account data is stored with Google Firebase (Google Cloud). Our providers may process data in other countries.</p>
 
-    <section class="section">
-      <h2>8. Changes to This Policy</h2>
-      <p>
-        We may update this Privacy Policy from time to time. Continued use of PulseSave after updates become effective constitutes acceptance of the revised policy.
-      </p>
-    </section>
+<h2 id="retention">9. How long we keep it</h2>
+<ul>
+<li>We keep your account data until you delete it or your account. Coach conversations: see <a href="#ai">section 4</a>. Medication history: see <a href="#collect">section 2</a>.</li>
+<li>When you delete your account, your sign-in account and saved data are deleted, and our servers remove what remains, retrying a step if it fails. See <a href="./delete-account.html">Delete your account</a>.</li>
+<li>We may keep a minimal record that an account was deleted, such as its identifier and when it was deleted, without any of your content, so that its data is not restored from a backup.</li>
+<li>Emails you send to support are kept as long as needed to help you.</li>
+</ul>
 
-    <section class="section">
-      <h2>9. Contact</h2>
-      <p>Email: pulsesavesupport@gmail.com</p>
-    </section>
+<h2 id="security">10. Security</h2>
+<p>Data is encrypted in transit, and we apply reasonable administrative, technical and organizational safeguards to help protect it. Server-side rules limit your data to your signed-in account, and a shared list to its members. On your device, sign-in data is stored encrypted, with its key in the device's secure storage. Deleting your account requires you to confirm your identity again. No system is perfectly secure; if a breach affects you, we will notify you as required by law.</p>
 
-    <div class="footer">
-      © 2026 PulseSave. All rights reserved.
-    </div>
-  </div>
+<h2 id="choices">11. Your choices and rights</h2>
+<ul>
+<li><strong>Access and correction:</strong> view and edit your data in the app, or ask us for a copy at <a href="mailto:pulsesavesupport@gmail.com">pulsesavesupport@gmail.com</a>.</li>
+<li><strong>Deletion:</strong> delete individual items or conversations, or your whole account in the app, or <a href="./delete-account.html">request it by email</a>.</li>
+<li><strong>AI insights and location:</strong> turn them off at any time.</li>
+</ul>
+<p>Depending on where you live, you may have further rights, such as to object, restrict processing, data portability or to complain to a regulator. Contact us to use them; we will verify that the request comes from the account holder before acting.</p>
+
+<h2 id="children">12. Children</h2>
+<p>PulseSave is not directed to children, and we don't knowingly collect children's information. If you believe a child has created an account, contact us and we will delete it.</p>
+
+<h2 id="changes">13. Changes</h2>
+<p>When we change this policy we update its version and effective date here. If a change is material, the app asks you to review it before you continue.</p>
+
+<h2 id="contact">14. Contact</h2>
+<p><a href="mailto:pulsesavesupport@gmail.com">pulsesavesupport@gmail.com</a></p>
+
+</main>
+<footer class="site"><div class="bar">
+<span>&copy; 2026 PulseSave. All rights reserved.</span>
+<span><a href="./privacy.html">Privacy</a> &middot; <a href="./terms.html">Terms</a> &middot; <a href="./delete-account.html">Delete account</a> &middot; <a href="./support.html">Support</a></span>
+</div></footer>
 </body>
 </html>

@@ -1,291 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PulseSave Terms of Service</title>
-  <style>
-    :root {
-      --bg: #071120;
-      --panel: rgba(255,255,255,0.06);
-      --panel-2: rgba(255,255,255,0.04);
-      --border: rgba(255,255,255,0.10);
-      --text: #f8fafc;
-      --muted: rgba(226,232,240,0.78);
-      --soft: rgba(226,232,240,0.58);
-      --blue: #3b82f6;
-      --green: #34d399;
-      --shadow: 0 18px 50px rgba(0,0,0,0.35);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background:
-        radial-gradient(circle at top left, rgba(59,130,246,0.18), transparent 30%),
-        radial-gradient(circle at top right, rgba(52,211,153,0.14), transparent 28%),
-        linear-gradient(180deg, #0d1530 0%, #091224 45%, #050913 100%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif;
-      line-height: 1.7;
-    }
-
-    a {
-      color: #93c5fd;
-      text-decoration: none;
-    }
-
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--blue), var(--green));
-      display: grid;
-      place-items: center;
-      color: white;
-      font-weight: 900;
-      font-size: 20px;
-      box-shadow: 0 10px 24px rgba(59,130,246,0.28);
-    }
-
-    .brand-title {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.2px;
-    }
-
-    .brand-subtitle {
-      color: var(--soft);
-      font-size: 13px;
-      margin-top: 2px;
-    }
-
-    .nav {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .nav a {
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 14px;
-    }
-
-    .hero {
-      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 30px 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(59,130,246,0.12);
-      border: 1px solid rgba(59,130,246,0.22);
-      color: #bfdbfe;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(34px, 5vw, 48px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-    }
-
-    .lead {
-      color: var(--muted);
-      font-size: 17px;
-      max-width: 760px;
-      margin: 0;
-    }
-
-    .meta {
-      color: var(--soft);
-      font-size: 14px;
-      margin-top: 14px;
-    }
-
-    .section {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 22px;
-      box-shadow: var(--shadow);
-      margin-top: 16px;
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: 24px;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-
-    p {
-      margin: 10px 0 0;
-      color: var(--muted);
-    }
-
-    ul {
-      margin: 12px 0 0 0;
-      padding-left: 20px;
-      color: var(--muted);
-    }
-
-    li + li {
-      margin-top: 8px;
-    }
-
-    .footer {
-      margin-top: 22px;
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--soft);
-      font-size: 14px;
-      text-align: center;
-    }
-
-    @media (max-width: 640px) {
-      .wrap { padding: 20px 14px 48px; }
-      .hero, .section { border-radius: 22px; }
-      .topbar { align-items: flex-start; }
-    }
-  </style>
+<title>Terms of Service | PulseSave</title>
+<meta name="description" content="The terms for using the PulseSave app.">
+<link rel="stylesheet" href="./assets/site.css">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://pulsesaveapp.github.io/pulsesave-legal/terms.html">
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div class="brand">
-        <div class="logo">$</div>
-        <div>
-          <div class="brand-title">PulseSave</div>
-          <div class="brand-subtitle">Legal & Privacy</div>
-        </div>
-      </div>
+<a class="skip" href="#content">Skip to content</a>
 
-      <div class="nav">
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./terms.html">Terms of Service</a>
-      </div>
-    </div>
+<header class="site"><div class="bar">
+<a class="brand" href="./support.html"><span class="mark" aria-hidden="true">P</span>PulseSave</a>
+<nav class="primary" aria-label="Main"><ul><li><a href="./privacy.html">Privacy</a></li><li><a href="./terms.html" aria-current="page">Terms</a></li><li><a href="./delete-account.html">Delete account</a></li><li><a href="./support.html">Support</a></li></ul></nav>
+</div></header>
+<main id="content">
+<h1>Terms of Service</h1>
+<p class="lede">The terms for using the PulseSave app.</p>
+<p class="meta"><span><strong>Version</strong> 2026-12-007</span><span><strong>Effective</strong> December 25, 2026</span><span><strong>Applies to</strong> the PulseSave app for iOS and Android</span></p>
 
-    <section class="hero">
-      <div class="eyebrow">Terms of Service</div>
-      <h1>Clear terms for using PulseSave.</h1>
-      <p class="lead">
-        These Terms of Service explain the rules, limitations, and subscription terms that apply when you use the PulseSave mobile application.
-      </p>
-      <div class="meta"><strong>Effective Date:</strong> March 2026</div>
-    </section>
+<div class="card note"><p>These Terms are an agreement between you and PulseSave about your use of PulseSave. Please read them with the <a href="./privacy.html">Privacy Policy</a>.</p></div>
 
-    <section class="section">
-      <h2>1. Use of the App</h2>
-      <p>
-        PulseSave provides budgeting tools, financial tracking features, and informational insights intended for personal use. By accessing or using the app, you agree to use it in compliance with all applicable laws and regulations.
-      </p>
-    </section>
+<h2 id="accept">1. Agreeing to these Terms</h2>
+<p>By creating an account or using PulseSave, you agree to these Terms. If you don't agree, don't use the app. You must be able to form a binding contract to use PulseSave.</p>
 
-    <section class="section">
-      <h2>2. No Financial Advice</h2>
-      <p>
-        PulseSave does not provide financial, investment, tax, or legal advice. Any information, recommendations, or AI-generated insights are provided for informational purposes only.
-      </p>
-    </section>
+<h2 id="service">2. The service</h2>
+<p>PulseSave helps you track income, bills and debt plans, mileage, medications and personal reminders and, offers an optional AI coach. Grocery lists aren't available in the current version of the app. Features may change over time. We may update, suspend or discontinue features, and will give notice of material changes where reasonable.</p>
 
-    <section class="section">
-      <h2>3. User Accounts</h2>
-      <p>
-        You are responsible for maintaining the confidentiality of your account credentials and for activities that occur under your account.
-      </p>
-    </section>
+<h2 id="advice">3. Not financial, tax, medical or legal advice</h2>
+<p>PulseSave, including AI insights, provides general information and tools only. It is not financial, investment, tax, medical or legal advice, and it can be wrong. Check important figures yourself, and consult a qualified professional before making decisions. Mileage records are an aid for your own records; you are responsible for what you claim. Deduction amounts use the U.S. IRS standard mileage rates built into the version of the app you use, may be out of date, and are estimates only. Loan payoff and debt plans are estimates based on the figures you enter and don't reflect your lender's actual terms. Medication reminders are not a substitute for medical advice and may not fire if your device is off, muted or restricts notifications.</p>
 
-    <section class="section">
-      <h2>4. Subscription & Billing</h2>
-      <p>
-        PulseSave may offer a 14-day free trial. After the trial period, a subscription fee of $2.99 per month may be charged through your Apple App Store account.
-      </p>
-      <ul>
-        <li>Payment may be charged to your Apple ID account at confirmation of purchase</li>
-        <li>Subscriptions may automatically renew unless canceled at least 24 hours before the end of the current billing period</li>
-        <li>You may manage or cancel your subscription through your Apple account settings</li>
-      </ul>
-    </section>
+<h2 id="account">4. Your account</h2>
+<p>Keep your sign-in details secure and tell us at <a href="mailto:pulsesavesupport@gmail.com">pulsesavesupport@gmail.com</a> if you suspect unauthorized use. You are responsible for activity on your account and for the accuracy of what you enter.</p>
 
-    <section class="section">
-      <h2>5. Cancellation & Refunds</h2>
-      <p>
-        Billing and refund requests are handled by Apple under their policies and processes. PulseSave does not directly process refunds for App Store transactions.
-      </p>
-    </section>
+<h2 id="subscriptions">5. Subscriptions and payment</h2>
+<p>Some features need a paid subscription, which may include a free trial. Prices, trial length and what is included are shown in the app and on the App Store or Google Play before you buy. Payment is taken by Apple or Google, and subscriptions renew automatically until you cancel in your Apple or Google account settings. On Apple, cancel at least 24 hours before the end of the current period; on Google Play, canceling stops future renewals and access continues until the end of the paid period. Refunds are handled by Apple or Google under their policies. Deleting your PulseSave account does not cancel a store subscription; cancel it in your store account.</p>
+<p>Free use has monthly limits: 5 AI answers per calendar month (UTC), 5 mileage trips per month, and up to 5 bills and income sources combined. Premium includes 50 AI answers per month and no limit on trips, bills or income. Answers the app works out on your device don't count toward the AI limit. We may change these limits; the current ones are shown in the app.</p>
 
-    <section class="section">
-      <h2>6. Privacy</h2>
-      <p>
-        Your use of PulseSave is also governed by the PulseSave Privacy Policy.
-      </p>
-    </section>
+<h2 id="acceptable">6. Acceptable use</h2>
+<p>Don't misuse PulseSave. In particular, don't: break the law; access another person's account or data; interfere with, overload or probe the service or its security; reverse engineer it except where the law allows; use automated means to access it; or use shared grocery lists to send unlawful or abusive content.</p>
 
-    <section class="section">
-      <h2>7. Limitation of Liability</h2>
-      <p>
-        To the fullest extent permitted by law, PulseSave shall not be liable for indirect, incidental, special, consequential, or punitive damages arising from or related to your use of the app.
-      </p>
-    </section>
+<h2 id="your-content">7. Your content</h2>
+<p>You own the information you enter. You give us permission to store and process it only to provide the service to you and to the people you choose to share lists with, as described in the Privacy Policy.</p>
 
-    <section class="section">
-      <h2>8. Changes to These Terms</h2>
-      <p>
-        We may update these Terms of Service from time to time. Continued use of PulseSave after changes become effective constitutes acceptance of the revised terms.
-      </p>
-    </section>
+<h2 id="ip">8. Our property</h2>
+<p>PulseSave, its software, design and brand belong to us or our licensors. We give you a personal, non-transferable, revocable licence to use the app for its intended purpose. Your use of the app is also subject to the Apple or Google store terms that apply to you.</p>
 
-    <section class="section">
-      <h2>9. Contact</h2>
-      <p>Email: pulsesavesupport@gmail.com</p>
-    </section>
+<h2 id="third">9. Third-party services</h2>
+<p>Some features rely on others' services, such as Apple, Google, OpenAI and Open Food Facts. We aren't responsible for their services, and their terms may apply.</p>
 
-    <div class="footer">
-      © 2026 PulseSave. All rights reserved.
-    </div>
-  </div>
+<h2 id="ending">10. Ending your use</h2>
+<p>You can stop using PulseSave and <a href="./delete-account.html">delete your account</a> at any time. We may suspend or end access if you seriously or repeatedly breach these Terms or where the law requires, and will tell you why unless that is unlawful or unsafe.</p>
+
+<h2 id="liability">11. Warranties and liability</h2>
+<p>We provide PulseSave with reasonable care, but "as is" and "as available", without guarantee that it will be uninterrupted or error-free. To the fullest extent permitted by law, PulseSave shall not be liable for indirect, incidental, special, consequential, or punitive damages arising from or related to your use of the app. Nothing in these Terms limits rights you have under consumer law that can't be excluded.</p>
+
+<h2 id="law">12. Disputes</h2>
+<p>Before starting a formal dispute, please contact us so we can try to resolve it.</p>
+
+<h2 id="changes">13. Changes</h2>
+<p>We may update these Terms. We update the version and effective date here, and if a change is material, the app asks you to review it before you continue. Continuing to use PulseSave after that means you accept the updated Terms.</p>
+
+<h2 id="contact">14. Contact</h2>
+<p><a href="mailto:pulsesavesupport@gmail.com">pulsesavesupport@gmail.com</a></p>
+
+</main>
+<footer class="site"><div class="bar">
+<span>&copy; 2026 PulseSave. All rights reserved.</span>
+<span><a href="./privacy.html">Privacy</a> &middot; <a href="./terms.html">Terms</a> &middot; <a href="./delete-account.html">Delete account</a> &middot; <a href="./support.html">Support</a></span>
+</div></footer>
 </body>
 </html>

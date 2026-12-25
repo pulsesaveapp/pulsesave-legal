@@ -1,436 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PulseSave Support</title>
-  <style>
-    :root {
-      --bg: #071120;
-      --panel: rgba(255,255,255,0.06);
-      --panel-2: rgba(255,255,255,0.04);
-      --border: rgba(255,255,255,0.10);
-      --text: #f8fafc;
-      --muted: rgba(226,232,240,0.78);
-      --soft: rgba(226,232,240,0.58);
-      --blue: #3b82f6;
-      --green: #34d399;
-      --shadow: 0 18px 50px rgba(0,0,0,0.35);
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background:
-        radial-gradient(circle at top left, rgba(59,130,246,0.18), transparent 30%),
-        radial-gradient(circle at top right, rgba(52,211,153,0.14), transparent 28%),
-        linear-gradient(180deg, #0d1530 0%, #091224 45%, #050913 100%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Arial, sans-serif;
-      line-height: 1.7;
-    }
-
-    a { color: #93c5fd; text-decoration: none; }
-
-    .wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-    }
-
-    .brand { display: flex; align-items: center; gap: 12px; }
-
-    .logo {
-      width: 42px; height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--blue), var(--green));
-      display: grid; place-items: center;
-      color: white; font-weight: 900; font-size: 20px;
-      box-shadow: 0 10px 24px rgba(59,130,246,0.28);
-    }
-
-    .brand-title { font-size: 22px; font-weight: 900; letter-spacing: 0.2px; }
-    .brand-subtitle { color: var(--soft); font-size: 13px; margin-top: 2px; }
-
-    .nav { display: flex; gap: 10px; flex-wrap: wrap; }
-    .nav a {
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 14px;
-      transition: background 0.2s;
-    }
-    .nav a:hover { background: rgba(255,255,255,0.10); }
-
-    .hero {
-      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 30px 24px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(52,211,153,0.12);
-      border: 1px solid rgba(52,211,153,0.22);
-      color: #bbf7d0;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(34px, 5vw, 48px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-    }
-
-    .lead {
-      color: var(--muted);
-      font-size: 17px;
-      max-width: 760px;
-      margin: 0;
-    }
-
-    .summary {
-      margin-top: 18px;
-      padding: 16px 18px;
-      border-radius: 20px;
-      background: rgba(59,130,246,0.10);
-      border: 1px solid rgba(59,130,246,0.18);
-      color: var(--muted);
-    }
-    .summary strong { color: var(--text); }
-
-    /* FAQ */
-    .section {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px 22px;
-      box-shadow: var(--shadow);
-      margin-top: 16px;
-    }
-
-    h2 {
-      margin: 0 0 16px;
-      font-size: 24px;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-
-    .faq-list { display: flex; flex-direction: column; gap: 8px; }
-
-    .faq-item {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: border-color 0.2s;
-    }
-    .faq-item:hover { border-color: rgba(255,255,255,0.18); }
-
-    .faq-q {
-      width: 100%;
-      background: none;
-      border: none;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 600;
-      text-align: left;
-      padding: 16px 20px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .faq-icon {
-      flex-shrink: 0;
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      background: rgba(52,211,153,0.12);
-      border: 1px solid rgba(52,211,153,0.22);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--green);
-      font-size: 16px;
-      transition: transform 0.3s;
-    }
-    .faq-item.open .faq-icon { transform: rotate(45deg); }
-
-    .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease, padding 0.35s ease;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-      padding: 0 20px;
-    }
-    .faq-item.open .faq-a {
-      max-height: 200px;
-      padding: 0 20px 16px;
-    }
-
-    /* Contact */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .contact-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-
-    .contact-icon {
-      font-size: 22px;
-      flex-shrink: 0;
-      width: 44px; height: 44px;
-      background: rgba(52,211,153,0.10);
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    .contact-card h4 {
-      font-size: 14px;
-      font-weight: 700;
-      margin: 0 0 4px;
-    }
-
-    .contact-card p {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0;
-      line-height: 1.5;
-    }
-
-    .contact-card a {
-      color: #93c5fd;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    /* Privacy pills */
-    .privacy-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .privacy-pill {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 16px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .privacy-pill .emoji { font-size: 22px; flex-shrink: 0; }
-
-    .privacy-pill h4 {
-      font-size: 13px;
-      font-weight: 700;
-      margin: 0 0 4px;
-    }
-
-    .privacy-pill p {
-      font-size: 12px;
-      color: var(--soft);
-      margin: 0;
-      line-height: 1.5;
-    }
-
-    .privacy-note {
-      margin-top: 14px;
-      padding: 14px 18px;
-      border-radius: 16px;
-      background: rgba(52,211,153,0.08);
-      border: 1px solid rgba(52,211,153,0.18);
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    .privacy-note a { color: #bbf7d0; font-weight: 600; }
-
-    .footer {
-      margin-top: 22px;
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--soft);
-      font-size: 14px;
-      text-align: center;
-    }
-
-    @media (max-width: 640px) {
-      .wrap { padding: 20px 14px 48px; }
-      .hero, .section { border-radius: 22px; }
-      .topbar { align-items: flex-start; }
-    }
-  </style>
+<title>Support | PulseSave</title>
+<meta name="description" content="Help with PulseSave.">
+<link rel="stylesheet" href="./assets/site.css">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://pulsesaveapp.github.io/pulsesave-legal/support.html">
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#content">Skip to content</a>
 
-  <div class="topbar">
-    <div class="brand">
-      <div class="logo">$</div>
-      <div>
-        <div class="brand-title">PulseSave</div>
-        <div class="brand-subtitle">Support Center</div>
-      </div>
-    </div>
-    <div class="nav">
-      <a href="./privacy.html">Privacy Policy</a>
-      <a href="./terms.html">Terms of Service</a>
-    </div>
-  </div>
+<header class="site"><div class="bar">
+<a class="brand" href="./support.html"><span class="mark" aria-hidden="true">P</span>PulseSave</a>
+<nav class="primary" aria-label="Main"><ul><li><a href="./privacy.html">Privacy</a></li><li><a href="./terms.html">Terms</a></li><li><a href="./delete-account.html">Delete account</a></li><li><a href="./support.html" aria-current="page">Support</a></li></ul></nav>
+</div></header>
+<main id="content">
+<h1>Support</h1>
+<p class="lede">Help with PulseSave.</p>
 
-  <section class="hero">
-    <div class="eyebrow">Support Center</div>
-    <h1>How can we help?</h1>
-    <p class="lead">Find answers to common questions or reach out directly — we typically respond within 1–2 business days.</p>
-    <div class="summary">
-      <strong>Quick tip:</strong> Browse the FAQ below first — most questions are answered there. If you still need help, email us directly at <a href="mailto:pulsesavesupport@gmail.com">pulsesavesupport@gmail.com</a>
-    </div>
-  </section>
 
-  <section class="section">
-    <h2>Frequently Asked Questions</h2>
-    <div class="faq-list">
+<div class="card note"><p>Email <a href="mailto:pulsesavesupport@gmail.com">pulsesavesupport@gmail.com</a>. Never include a password, full card number or other secret in an email: we will never ask for one.</p></div>
 
-      <div class="faq-item">
-        <button class="faq-q">How do I add income or a bill? <span class="faq-icon">+</span></button>
-        <div class="faq-a">Tap the Transactions tab, then tap "+ Add" next to Income or Bills to log a new entry.</div>
-      </div>
+<h2 id="faq">Common questions</h2>
+<details><summary>How do I cancel my subscription?</summary><div><p>On iPhone: Settings, your name, Subscriptions, PulseSave. Cancel at least 24 hours before the end of the current period to avoid renewal. On Android: Google Play, Payments and subscriptions, Subscriptions. Canceling stops future renewals, and access continues until the end of the paid period. Deleting your PulseSave account doesn't cancel a subscription.</p></div></details>
+<details><summary>How do I get a refund?</summary><div><p>Purchases are made through Apple or Google, so refunds are requested from them: Apple at reportaproblem.apple.com, or Google Play's order history.</p></div></details>
+<details><summary>How do I create an account and verify my email?</summary><div><p>In the app tap <strong>Sign up</strong>, enter your email and a password of at least 8 characters, then open the verification link we email you and log in. On iPhone you can also use Sign in with Apple; on Android, Sign in with Google.</p></div></details>
+<details><summary>I didn't get the verification email.</summary><div><p>Check your spam or junk folder. On the login screen enter your email and password and tap <strong>Resend verification email</strong>. Links expire, so use the newest one.</p></div></details>
+<details><summary>I forgot my password.</summary><div><p>On the login screen tap <strong>Forgot password?</strong> and open the link we email you. Choose a new password of at least 8 characters; PulseSave then returns you to the login screen (if it doesn't open by itself, tap <strong>Open PulseSave</strong>). If the link says it has expired or was already used, request a new one. If you sign in with Apple or Google, use that button instead.</p></div></details>
+<details><summary>I can't get into my account.</summary><div><p>Try resetting your password first. If you no longer have access to the account's email address, email us from any address and tell us the account email; we will never ask for your password.</p></div></details>
+<details><summary>How many AI answers do I get?</summary><div><p>5 a month on the free plan and 50 with Premium, counted per calendar month (UTC). Answers the app works out on your device don't count.</p></div></details>
+<details><summary>How do I turn AI insights off?</summary><div><p>In Settings, turn off AI insights. What's sent while they're on is listed in the <a href="./privacy.html#ai">Privacy Policy</a>.</p></div></details>
+<details><summary>Mileage stops when I leave the app.</summary><div><p>Check location permission first. If you chose to track only while the app is open, tracking pauses in the background; to keep tracking, allow location "Always" (iPhone) or "Allow all the time" (Android) for PulseSave in your device settings. On some Android phones, also turn off battery optimisation for PulseSave, which can stop background tracking. If GPS stops during a trip, PulseSave pauses the trip and tells you: tap <strong>Resume</strong> to continue. Miles driven while GPS was off aren't recorded; you can add them in the mileage log.</p></div></details>
+<details><summary>My reminders don't appear.</summary><div><p>Check that notifications are allowed for PulseSave in your device settings and that Focus or Do Not Disturb isn't silencing them. Some Android phones stop apps in the background: allow PulseSave to run without battery restrictions.</p></div></details>
+<details><summary>How do I manage or restore my subscription?</summary><div><p>Subscriptions are managed by Apple or Google. If Premium doesn't show after buying, open Settings in PulseSave and tap <strong>Restore purchases</strong> while signed in to the same PulseSave account, using the Apple ID or Google account you bought with.</p></div></details>
+<details><summary>Where are grocery lists?</summary><div><p>Grocery lists and list sharing aren't available in the current version of the app.</p></div></details>
+<details><summary>How do I delete my account?</summary><div><p>See <a href="./delete-account.html">Delete your account</a>.</p></div></details>
 
-      <div class="faq-item">
-        <button class="faq-q">How does PulseSave Coach work? <span class="faq-icon">+</span></button>
-        <div class="faq-a">PulseSave Coach reads your saved financial data first, then answers your questions based on your actual numbers. AI insights are informational only and not financial advice.</div>
-      </div>
+<h2 id="report">Report a security issue</h2>
+<p>Email <a href="mailto:pulsesavesupport@gmail.com">pulsesavesupport@gmail.com</a> with the subject "Security". Please don't include other people's data, and give us a reasonable time to fix the issue before disclosing it.</p>
 
-      <div class="faq-item">
-        <button class="faq-q">How many AI messages do I get? <span class="faq-icon">+</span></button>
-        <div class="faq-a">PulseSave is $2.99/month after a 14-day free trial and includes 20 AI Coach messages per month, plus unlimited expense, income, bill, and savings entries.</div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q">How do I add a bill to the calendar? <span class="faq-icon">+</span></button>
-        <div class="faq-a">Bills you add in the Transactions tab automatically appear on your Calendar based on their due date.</div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q">How do I delete a transaction? <span class="faq-icon">+</span></button>
-        <div class="faq-a">Tap on any transaction to open it and select Delete, or swipe left on a transaction to quickly delete it.</div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q">Is my financial data shared with anyone? <span class="faq-icon">+</span></button>
-        <div class="faq-a">No. Your data is stored privately via Firebase and is never sold or shared with third parties. AI Coach messages are processed by OpenAI to generate responses only.</div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>Contact Us</h2>
-    <div class="contact-grid">
-      <div class="contact-card">
-        <div class="contact-icon">✉️</div>
-        <div>
-          <h4>Email Support</h4>
-          <p>We read every message and typically respond within 1–2 business days.</p>
-          <a href="mailto:pulsesavesupport@gmail.com">pulsesavesupport@gmail.com</a>
-        </div>
-      </div>
-      <div class="contact-card">
-        <div class="contact-icon">⏱️</div>
-        <div>
-          <h4>Response Time</h4>
-          <p>Include your device model and iOS version for the fastest resolution.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2>Your Privacy</h2>
-    <div class="privacy-grid">
-      <div class="privacy-pill">
-        <div class="emoji">🔒</div>
-        <div>
-          <h4>Never Sold</h4>
-          <p>Your financial data is never sold or shared with advertisers.</p>
-        </div>
-      </div>
-      <div class="privacy-pill">
-        <div class="emoji">☁️</div>
-        <div>
-          <h4>Secure Storage</h4>
-          <p>Data is stored securely via Firebase with industry-standard encryption.</p>
-        </div>
-      </div>
-      <div class="privacy-pill">
-        <div class="emoji">🤖</div>
-        <div>
-          <h4>AI Processing</h4>
-          <p>Coach messages are processed by OpenAI to generate responses only.</p>
-        </div>
-      </div>
-    </div>
-    <div class="privacy-note">
-      For full details, read our <a href="./privacy.html">Privacy Policy</a>. Questions? Email us at <a href="mailto:pulsesavesupport@gmail.com">pulsesavesupport@gmail.com</a>
-    </div>
-  </section>
-
-  <div class="footer">© 2026 PulseSave. All rights reserved.</div>
-
-</div>
-
-<script>
-  document.querySelectorAll('.faq-q').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
-    });
-  });
-</script>
+</main>
+<footer class="site"><div class="bar">
+<span>&copy; 2026 PulseSave. All rights reserved.</span>
+<span><a href="./privacy.html">Privacy</a> &middot; <a href="./terms.html">Terms</a> &middot; <a href="./delete-account.html">Delete account</a> &middot; <a href="./support.html">Support</a></span>
+</div></footer>
 </body>
 </html>
